@@ -221,29 +221,8 @@
     .button:hover { background: var(--ink); color: var(--paper); }
     .button.fill { color: var(--paper); border-bottom-color: var(--ochre); background: var(--lake); }
 
-    /* Questions */
-    .faq details { border-top: 1px solid var(--rule); }
-    .faq details:last-child { border-bottom: 1px solid var(--rule); }
-    .faq summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding-block: 0.9rem;
-      cursor: pointer;
-      list-style: none;
-    }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after {
-      content: "+";
-      color: var(--lake);
-      font-size: 1.3em;
-      line-height: 1;
-      transition: transform 0.2s ease;
-    }
-    .faq details[open] summary::after { transform: rotate(45deg); }
-    .faq details > p { padding-bottom: 1.1rem; margin: 0; }
-    @media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
+    /* Dress code */
+    .lead { font-size: 1.2em; }
 
     footer {
       padding-block: 2.5rem 3rem;
@@ -258,12 +237,11 @@
 
   <div class="wrap">
     <nav class="site-nav" aria-label="Sections">
-      <a href="#story">Our story</a>
       <a href="#day">The day</a>
       <a href="#travel">Getting there</a>
       <a href="#stay">Where to stay</a>
       <a href="#rsvp">RSVP</a>
-      <a href="#questions">Questions</a>
+      <a href="#dress">Dress code</a>
     </nav>
 
     <header class="hero">
@@ -402,29 +380,19 @@
         </div>
       </section>
 
-      <section class="part faq" id="questions" aria-labelledby="questions-h">
-        <h2 id="questions-h">Questions</h2>
+      <section class="part" id="dress" aria-labelledby="dress-h">
+        <h2 id="dress-h">Dress code</h2>
         <div class="body">
-          <details>
-            <summary>What should I wear?</summary>
-            <p><span class="fill">Cocktail attire!</span></p>
-          </details>
-          <details>
-            <summary>Can I bring a guest?</summary>
-            <p><span class="fill">Your invitation lists everyone we’ve saved a seat for.</span></p>
-          </details>
-          <details>
-            <summary>Are kids invited?</summary>
-            <p><span class="fill">Your answer.</span></p>
-          </details>
-          <details>
-            <summary>Is the venue accessible?</summary>
-            <p>The club is on the 22nd floor and reached by elevator. If you have any access needs, tell us when you RSVP and we’ll plan around them.</p>
-          </details>
-          <details>
-            <summary>Who do I ask about anything else?</summary>
-            <p>Email us at <span class="fill">email address</span>.</p>
-          </details>
+          <p class="lead">Cocktail attire.</p>
+          <p>Suits, or a jacket with or without a tie. Cocktail dresses, dressy separates or a jumpsuit. Dressed up for an evening out, short of black tie.</p>
+          <dl class="ways">
+            <dt>The weather</dt>
+            <dd>Chicago in July is usually warm, even after dark, so lighter fabrics will keep you comfortable.</dd>
+            <dt>The balcony</dt>
+            <dd>Cocktails are out on the balcony, 22 floors up, where it can get breezy. A light layer or wrap is a good idea.</dd>
+            <dt>The after-party</dt>
+            <dd>If you’re coming along to the bar, bring shoes you can dance in.</dd>
+          </dl>
         </div>
       </section>
 
