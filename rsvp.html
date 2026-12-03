@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSVP · Alyson &amp; Dylan</title>
+  <meta name="description" content="Let Alyson and Dylan know if you can make it.">
+  <meta name="theme-color" content="#EEF1EF">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13C3 9 5 7 7 9l2 4h1V6h2V3h1v3h2v7' fill='none' stroke='%232F5D73' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fog:   #EEF1EF;
+      --paper: #F8FAF8;
+      --ink:   #1D2A33;
+      --lake:  #2F5D73;
+      --sage:  #5E7268;
+      --ochre: #B8862F;
+      --brick: #8E3B2F;  /* form errors only */
+      --rule:  rgba(29, 42, 51, 0.14);
+      --edge:  rgba(29, 42, 51, 0.32);
+
+      --measure: 36rem;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--fog);
+      color: var(--ink);
+      font-family: "Sorts Mill Goudy", "Goudy Old Style", Garamond, Georgia, serif;
+      font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+      line-height: 1.62;
+      font-variant-numeric: oldstyle-nums;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--lake); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--lake); outline-offset: 3px; border-radius: 2px; }
+
+    h1, h2 { font-weight: 400; margin: 0; }
+    p { margin: 0 0 1em; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Placeholder highlight, same as the main page. Delete when filled in. */
+    .fill {
+      background: rgba(184, 134, 47, 0.16);
+      border-bottom: 1.5px dotted var(--ochre);
+      padding: 0 0.15em;
+      font-style: italic;
+    }
+
+    .wrap { padding-inline: var(--gutter); max-width: 76rem; margin-inline: auto; }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .top .names { font-size: 1.4em; color: var(--ink); text-decoration: none; line-height: 1.1; }
+    .top .names:hover { color: var(--lake); }
+    .top .back { color: var(--sage); text-decoration: none; font-size: 0.9em; }
+    .top .back:hover { color: var(--lake); text-decoration: underline; }
+    .top .names { white-space: nowrap; }
+    @media (max-width: 30rem) { .top .back { display: none; } }
+
+    /* Same two-column rhythm as the sections on the main page */
+    .rsvp {
+      display: grid;
+      gap: 2rem;
+      padding-block: clamp(3rem, 9vh, 6rem);
+    }
+    @media (min-width: 54rem) {
+      .rsvp {
+        grid-template-columns: 16rem minmax(0, var(--measure));
+        column-gap: clamp(2rem, 5vw, 5rem);
+      }
+    }
+
+    .rsvp h1 { font-size: clamp(2.6rem, 1.8rem + 3vw, 4rem); line-height: 1; margin-bottom: 1.25rem; }
+    .intro .when { color: var(--sage); font-style: italic; }
+
+    /* ---------- Form ---------- */
+    form { max-width: var(--measure); }
+
+    .field, fieldset { margin: 0 0 1.9rem; }
+    fieldset { border: 0; padding: 0; min-width: 0; }
+
+    label.q, legend {
+      display: block;
+      padding: 0;
+      margin-bottom: 0.45rem;
+      font-size: 1.05em;
+    }
+    .optional { color: var(--sage); font-style: italic; font-size: 0.85em; }
+    .hint { display: block; color: var(--sage); font-style: italic; font-size: 0.88em; margin: -0.25rem 0 0.5rem; }
+
+    input[type="text"], input[type="email"], textarea {
+      display: block;
+      width: 100%;
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 2px;
+      padding: 0.5em 0.7em;
+      line-height: 1.45;
+    }
+    textarea { min-height: 5.5em; resize: vertical; }
+    input:focus-visible, textarea:focus-visible { outline-offset: 1px; border-color: var(--lake); }
+
+    .choices { display: grid; gap: 0.15rem; }
+    .choices label {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      padding: 0.3rem 0;
+      cursor: pointer;
+      width: fit-content;
+    }
+    .choices input {
+      accent-color: var(--lake);
+      width: 1.05em;
+      height: 1.05em;
+      margin: 0;
+      transform: translateY(0.14em);
+      flex: none;
+    }
+
+    /* Only shown once someone says they're coming */
+    .if-attending[hidden] { display: none; }
+    .if-attending {
+      padding: 1.6rem 0 0.1rem 1.25rem;
+      margin: -0.6rem 0 1.9rem;
+      border-left: 2px solid var(--rule);
+    }
+
+    .error { display: block; color: var(--brick); font-size: 0.9em; margin-top: 0.35rem; }
+    .error:empty { display: none; }
+    [aria-invalid="true"] { border-color: var(--brick) !important; }
+
+    .button {
+      display: inline-block;
+      padding: 0.65em 1.6em 0.7em;
+      background: var(--lake);
+      color: var(--paper);
+      border: 0;
+      border-radius: 2px;
+      font: inherit;
+      font-size: 1.05em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .button:hover { background: var(--ink); color: var(--paper); }
+    .button[disabled] { opacity: 0.6; cursor: progress; }
+
+    .send-error { margin-top: 1rem; color: var(--brick); }
+    .send-error:empty { display: none; }
+
+    /* Shown only while the form isn't connected to the Google Sheet */
+    .not-connected { margin-bottom: 2rem; font-size: 0.92em; }
+
+    /* Honeypot: hidden from people, visible to spam bots */
+    .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* After sending */
+    .done h2 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.5rem); line-height: 1.15; margin-bottom: 1rem; }
+    .done .again { color: var(--sage); font-style: italic; }
+
+    footer {
+      padding-block: 2.5rem 3rem;
+      border-top: 1px solid var(--rule);
+      color: var(--sage);
+      font-style: italic;
+      font-size: 0.9em;
+    }
+
+    @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="top">
+      <a class="names" href="./">Alyson &amp; Dylan</a>
+      <a class="back" href="./">Back to the wedding site</a>
+    </header>
+
+    <main class="rsvp">
+      <div class="intro">
+        <h1>RSVP</h1>
+        <p>Please reply by <span class="fill">date</span>.</p>
+        <p class="when">Saturday, July 17, 2027<br>The Cliff Dwellers, Chicago</p>
+      </div>
+
+      <div class="body">
+        <p class="not-connected fill" id="not-connected" hidden>Preview: this form isn’t connected to your Google Sheet yet, so replies won’t be saved. The README explains how to connect it.</p>
+
+        <form id="rsvp-form" novalidate>
+          <div class="field">
+            <label class="q" for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+            <span class="error" id="name-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label class="q" for="email">Email <span class="optional">(optional)</span></label>
+            <span class="hint" id="email-hint">So we can send you any updates about the day.</span>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint email-error">
+            <span class="error" id="email-error" aria-live="polite"></span>
+          </div>
+
+          <fieldset id="attending-group" aria-describedby="attending-error">
+            <legend>Can you make it?</legend>
+            <div class="choices">
+              <label><input type="radio" name="attending" value="Yes"> Yes, I’ll be there</label>
+              <label><input type="radio" name="attending" value="No"> Sorry, I can’t make it</label>
+            </div>
+            <span class="error" id="attending-error" aria-live="polite"></span>
+          </fieldset>
+
+          <div class="if-attending" id="if-attending" hidden>
+            <div class="field">
+              <label class="q" for="party">Who’s coming?</label>
+              <span class="hint" id="party-hint">Names of everyone in your party, including you.</span>
+              <textarea id="party" name="party" rows="3" aria-describedby="party-hint party-error"></textarea>
+              <span class="error" id="party-error" aria-live="polite"></span>
+            </div>
+
+            <fieldset id="entree-group" aria-describedby="entree-hint entree-error">
+              <legend>What entrée would you prefer at our wedding?</legend>
+              <span class="hint" id="entree-hint">Each entrée comes with a starter salad, dinner rolls, and coffee.</span>
+              <div class="choices">
+                <label><input type="radio" name="entree" value="Chicken"> Napa Valley Chicken Breast with a Red Wine and Wild Mushroom Sauce</label>
+                <label><input type="radio" name="entree" value="Filet &amp; Salmon"> Petite Filet Mignon and Grilled Salmon Filet Duo</label>
+                <label><input type="radio" name="entree" value="Vegan"> Grilled Vegetables, Portabella Mushroom, Quinoa (Vegan)</label>
+              </div>
+              <span class="error" id="entree-error" aria-live="polite"></span>
+            </fieldset>
+
+            <fieldset>
+              <legend>Coming to the after-party?</legend>
+              <span class="hint">It helps us plan the shuttle.</span>
+              <div class="choices">
+                <label><input type="radio" name="afterparty" value="Yes"> Yes</label>
+                <label><input type="radio" name="afterparty" value="No"> No</label>
+                <label><input type="radio" name="afterparty" value="Not sure yet"> Not sure yet</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="q" for="dietary">Dietary needs or allergies <span class="optional">(optional)</span></label>
+              <textarea id="dietary" name="dietary" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="q" for="note">Anything else you’d like to tell us? <span class="optional">(optional)</span></label>
+            <textarea id="note" name="note" rows="3"></textarea>
+          </div>
+
+          <div class="trap" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="button" type="submit" id="send">Send RSVP</button>
+          <p class="send-error" id="send-error" role="alert"></p>
+        </form>
+
+        <div class="done" id="done" hidden tabindex="-1">
+          <h2 id="done-title"></h2>
+          <p id="done-body"></p>
+          <p class="again">If anything changes, send the form again and we’ll go by your latest reply.</p>
+          <p class="fill" id="done-preview" hidden>Preview only: nothing was saved because the form isn’t connected yet.</p>
+          <p><a href="./">Back to the wedding site</a></p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Alyson &amp; Dylan. See you in Chicago!</p>
+    </footer>
+  </div>
+
+  <script>
+    // Paste your Google Apps Script web app URL here (it ends in /exec).
+    // The README walks through getting it.
+    const RSVP_ENDPOINT = "";
+
+    const form = document.getElementById("rsvp-form");
+    const ifAttending = document.getElementById("if-attending");
+    const sendBtn = document.getElementById("send");
+    const sendError = document.getElementById("send-error");
+    const done = document.getElementById("done");
+
+    if (!RSVP_ENDPOINT) document.getElementById("not-connected").hidden = false;
+
+    // Show the party, after-party and dietary questions only for a "yes"
+    form.addEventListener("change", (e) => {
+      if (e.target.name === "entree") showError("entree", "");
+      if (e.target.name !== "attending") return;
+      ifAttending.hidden = e.target.value !== "Yes";
+      showError("attending", "");
+    });
+
+    const RADIO_GROUPS = ["attending", "entree"];
+
+    function showError(field, message) {
+      const el = document.getElementById(field + "-error");
+      if (el) el.textContent = message;
+      const input = RADIO_GROUPS.includes(field) ? document.getElementById(field + "-group") : form.elements[field];
+      if (input && input.setAttribute) {
+        if (message) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      }
+    }
+
+    function validate(data) {
+      const problems = [];
+      if (!data.get("name").trim()) problems.push(["name", "Enter your name."]);
+      const email = data.get("email").trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push(["email", "Check your email address, or leave it blank."]);
+      if (!data.get("attending")) problems.push(["attending", "Choose whether you can make it."]);
+      if (data.get("attending") === "Yes" && !data.get("party").trim()) problems.push(["party", "List everyone who’s coming, including you."]);
+      if (data.get("attending") === "Yes" && !data.get("entree")) problems.push(["entree", "Choose an entrée."]);
+      return problems;
+    }
+
+    form.addEventListener("input", (e) => {
+      if (e.target.getAttribute("aria-invalid") === "true") showError(e.target.name, "");
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      sendError.textContent = "";
+      const data = new FormData(form);
+      ["name", "email", "attending", "party", "entree"].forEach((f) => showError(f, ""));
+
+      const problems = validate(data);
+      if (problems.length) {
+        problems.forEach(([f, m]) => showError(f, m));
+        const first = problems[0][0];
+        (RADIO_GROUPS.includes(first) ? form.querySelector(`input[name="${first}"]`) : form.elements[first]).focus();
+        return;
+      }
+
+      // Not coming: don't send answers to the questions they never saw
+      if (data.get("attending") !== "Yes") ["party", "entree", "afterparty", "dietary"].forEach((f) => data.delete(f));
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending…";
+
+      try {
+        if (RSVP_ENDPOINT) {
+          // Google Apps Script doesn't return CORS headers on every response, so the
+          // request is sent "no-cors": the row is saved, and any network failure still throws.
+          await fetch(RSVP_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+        } else {
+          await new Promise((r) => setTimeout(r, 600));
+          document.getElementById("done-preview").hidden = false;
+        }
+        showDone(data);
+      } catch (err) {
+        sendError.textContent = "Your RSVP didn’t go through. Check your connection and try again.";
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send RSVP";
+      }
+    });
+
+    function showDone(data) {
+      const first = data.get("name").trim().split(/\s+/)[0];
+      const coming = data.get("attending") === "Yes";
+      document.getElementById("done-title").textContent = coming
+        ? `Thank you, ${first}.`
+        : `Thanks for letting us know, ${first}.`;
+      document.getElementById("done-body").textContent = coming
+        ? "We’ve got your RSVP and can’t wait to celebrate with you on July 17."
+        : "We’ll miss you, and we’re grateful you told us.";
+      form.hidden = true;
+      document.getElementById("not-connected").hidden = true;
+      done.hidden = false;
+      done.focus();
+    }
+  </script>
+</body>
+</html>
