@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dylan &amp; Alyson</title>
+  <meta name="description" content="Dylan and Alyson are getting married in Chicago. The day, travel, places to stay and how to RSVP.">
+  <meta property="og:title" content="Dylan &amp; Alyson are getting married">
+  <meta property="og:description" content="The day, travel, places to stay and how to RSVP.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#EEF1EF">
+  <!-- Keeps the site out of search results. Guests get the link from you. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13C3 9 5 7 7 9l2 4h1V6h2V3h1v3h2v7' fill='none' stroke='%232F5D73' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Sorts Mill Goudy: a revival of Frederic Goudy's Goudy Old Style. Goudy started out in Chicago in the same years The Cliff Dwellers was founded. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fog:   #EEF1EF;  /* page */
+      --paper: #F8FAF8;  /* raised surfaces */
+      --ink:   #1D2A33;  /* text */
+      --lake:  #2F5D73;  /* the line, links, buttons */
+      --sage:  #5E7268;  /* secondary text, far ridge */
+      --ochre: #B8862F;  /* the one marked spot on the map */
+      --rule:  rgba(29, 42, 51, 0.14);
+
+      --measure: 36rem;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      background: var(--fog);
+      color: var(--ink);
+      font-family: "Sorts Mill Goudy", "Goudy Old Style", Garamond, Georgia, serif;
+      font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+      line-height: 1.62;
+      font-variant-numeric: oldstyle-nums;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--lake); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--lake); outline-offset: 3px; border-radius: 2px; }
+
+    h1, h2, h3 { font-weight: 400; margin: 0; }
+    p { margin: 0 0 1em; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ---------- Placeholder highlight ----------
+       Everything wrapped in class="fill" still needs your real details.
+       When it's all filled in, delete this rule (or remove the spans). */
+    .fill {
+      background: rgba(184, 134, 47, 0.16);
+      border-bottom: 1.5px dotted var(--ochre);
+      padding: 0 0.15em;
+      font-style: italic;
+    }
+
+    /* ---------- Top of page ---------- */
+    .wrap { padding-inline: var(--gutter); max-width: 76rem; margin-inline: auto; }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.25rem 1.5rem;
+      padding-block: 1.5rem 0;
+      font-size: 0.9em;
+    }
+    .site-nav a { color: var(--sage); text-decoration: none; }
+    .site-nav a:hover { color: var(--lake); text-decoration: underline; }
+
+    .hero { padding-block: clamp(3rem, 10vh, 7rem) 0; }
+
+    .hero h1 {
+      font-size: clamp(3.25rem, 1.6rem + 7vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -0.012em;
+    }
+
+    .hero .lede {
+      margin-top: 1.25rem;
+      max-width: 30ch;
+      font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+      line-height: 1.35;
+    }
+
+    /* The horizon: one line from Seney Hall at Oxford College, where we started dating,
+       to the Chicago skyline, where we're getting married. */
+    .horizon { margin: clamp(3rem, 8vh, 5rem) 0 0; }
+    .horizon svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .horizon .line, .horizon .clock, .horizon .detail { fill: none; stroke: var(--lake); stroke-linejoin: round; stroke-linecap: round; }
+    .horizon .line   { stroke-width: 2.2; }
+    .horizon .clock  { stroke-width: 1.4; }
+    .horizon .detail { stroke-width: 1.2; opacity: 0.8; }
+    .horizon .here { fill: var(--ochre); }
+    .horizon .here-label { fill: var(--ink); font-family: inherit; font-style: italic; font-size: 15px; }
+
+    .horizon figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      color: var(--sage);
+      font-style: italic;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 40rem) {
+      .site-nav { justify-content: flex-start; gap: 0.2rem 1.1rem; font-size: 0.85em; }
+      .horizon .line  { stroke-width: 4; }
+      .horizon .clock { stroke-width: 2.6; }
+      .horizon .detail { stroke-width: 2; }
+      .horizon .here-label { display: none; }
+      .horizon .here { r: 8; }
+      .horizon figcaption { font-size: 0.78em; }
+    }
+
+    /* Draw the line once on load: Oxford's dot first, then the line, then Chicago's dot. */
+    @media (prefers-reduced-motion: no-preference) {
+      .horizon .line {
+        stroke-dasharray: 1 1;
+        stroke-dashoffset: 1;
+        animation: draw 3.6s cubic-bezier(0.55, 0.05, 0.3, 1) 0.6s forwards;
+      }
+      .horizon .here, .horizon .here-label, .horizon .clock, .horizon .detail {
+        opacity: 0;
+        animation: appear 0.8s ease forwards;
+      }
+      .horizon .start { animation-delay: 0.1s; }
+      .horizon .clock, .horizon .seney { animation-delay: 1.6s; }
+      .horizon .seney { animation-name: appear-detail; }
+      /* The line passes the Hancock at about 2.5–2.7s; each bay's X draws in just after. */
+      .horizon .hancock { opacity: 0.8; animation: none; }
+      .horizon .hancock path {
+        stroke-dasharray: 1 1;
+        stroke-dashoffset: 1;
+        animation: draw 0.35s ease-out forwards;
+      }
+      .horizon .end   { animation-delay: 4.1s; }
+    }
+    @keyframes draw   { to { stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+    @keyframes appear-detail { to { opacity: 0.8; } }
+
+    /* ---------- Sections ---------- */
+    main { padding-bottom: 4rem; }
+
+    .part {
+      display: grid;
+      gap: 1.25rem;
+      padding-block: clamp(3rem, 8vh, 5rem);
+      border-top: 1px solid var(--rule);
+    }
+    .part:first-child { margin-top: clamp(1.5rem, 6vh, 5rem); }
+
+    .part h2 {
+      font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.5rem);
+      line-height: 1.1;
+    }
+
+    .part .body { max-width: var(--measure); }
+
+    @media (min-width: 54rem) {
+      .part {
+        grid-template-columns: 16rem minmax(0, var(--measure));
+        column-gap: clamp(2rem, 5vw, 5rem);
+      }
+      .part h2 { padding-top: 0.2rem; }
+    }
+
+    .part h3 { font-size: 1.25em; line-height: 1.25; margin-bottom: 0.35rem; }
+
+    /* The day: a real sequence, so it gets times down the side. */
+    .date-line { font-size: 1.2em; margin-bottom: 1.75rem; }
+
+    .day { list-style: none; margin: 0; padding: 0; }
+    .day li {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 1rem;
+      padding-block: 1.1rem;
+      border-top: 1px solid var(--rule);
+    }
+    .day li:first-child { border-top: 0; padding-top: 0; }
+    .day .time { color: var(--sage); font-variant-numeric: lining-nums; padding-top: 0.1rem; justify-self: start; height: fit-content; }
+    .day .time.fill { color: var(--ink); }
+
+    @media (max-width: 26rem) {
+      .day li { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+
+    address { font-style: normal; margin-bottom: 0.75rem; }
+
+    .ways { margin: 1.75rem 0 0; }
+    .ways dt { font-style: italic; color: var(--sage); }
+    .ways dd { margin: 0 0 1.1rem; }
+    .ways dd:last-child { margin-bottom: 0; }
+
+    .button {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: 0.65em 1.5em 0.7em;
+      background: var(--lake);
+      color: var(--paper);
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 1.05em;
+      transition: background-color 0.15s ease;
+    }
+    .button:hover { background: var(--ink); color: var(--paper); }
+    .button.fill { color: var(--paper); border-bottom-color: var(--ochre); background: var(--lake); }
+
+    /* Questions */
+    .faq details { border-top: 1px solid var(--rule); }
+    .faq details:last-child { border-bottom: 1px solid var(--rule); }
+    .faq summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 0.9rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+";
+      color: var(--lake);
+      font-size: 1.3em;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details > p { padding-bottom: 1.1rem; margin: 0; }
+    @media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
+
+    footer {
+      padding-block: 2.5rem 3rem;
+      border-top: 1px solid var(--rule);
+      color: var(--sage);
+      font-style: italic;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#story">Our story</a>
+      <a href="#day">The day</a>
+      <a href="#travel">Getting there</a>
+      <a href="#stay">Where to stay</a>
+      <a href="#rsvp">RSVP</a>
+      <a href="#questions">Questions</a>
+    </nav>
+
+    <header class="hero">
+      <h1>Dylan &amp; Alyson</h1>
+      <p class="lede">are getting married on Saturday, <span class="fill">month day, year</span>, at The Cliff Dwellers in Chicago.</p>
+
+      <figure class="horizon">
+        <svg viewBox="0 0 1200 190" role="img" aria-label="A single line drawing that runs from Seney Hall at Oxford College in Georgia, among oak trees, across to the Chicago skyline: the Board of Trade, the Willis Tower, Trump Tower, the John Hancock Center, the Aon Center and Two Prudential Plaza, with a dot on Oxford College and a dot on The Cliff Dwellers.">
+          <!-- oaks, Seney Hall, oaks, the long way north, then Chicago -->
+          <path class="line" pathLength="1"
+            d="M0 170
+               L42 170 L42 158 C24 160 20 136 34 130 C36 116 54 114 58 128 C70 132 66 160 46 158 L46 170
+               L90 170 L90 158 C74 160 70 140 82 136 C84 124 100 122 104 134 C116 136 112 160 94 158 L94 170
+               L150 170 L150 64 L147 64 L147 60 L149 60 Q154 56 158 43 L159 43 L159 37 L158 37 L166.5 31 L166.5 24 L166.5 31 L175 37 L174 37 L174 43 L175 43 Q179 56 184 60 L186 60 L186 64 L183 64 L183 86 L189 82 L241 82 L241 78 L264 52 L264 45 L264 52 L287 78 L285 78 L285 170
+               L316 170 L316 158 C300 160 296 140 308 136 C310 124 326 122 330 134 C342 136 338 160 320 158 L320 170
+               L362 170 L362 158 C344 160 340 136 354 130 C356 116 374 114 378 128 C390 132 386 160 366 158 L366 170
+               L410 170 L410 158 C394 160 390 140 402 136 C404 124 420 122 424 134 C436 136 432 160 414 158 L414 170
+               L604 170 L604 162 L620 162 L620 160 Q627 151 634 160 L634 162 L650 162 L650 170 L656 170 L656 148 L670 148 L670 170 L676 170 L676 124 L680 124 L680 114 L682 114 L686 102 L686 95 L686 102 L690 114 L692 114 L692 124 L696 124 L696 170 L702 170 L702 140 L708 140 L708 132 L716 132 L716 170 L722 170 L722 120 L740 104 L740 170 L746 170 L746 128 L760 128 L760 170 L768 170 L768 72 L776 72 L776 52 L786 52 L786 30 L790 30 L790 6 L790 30 L800 30 L800 10 L800 30 L804 30 L804 40 L810 40 L810 72 L816 72 L816 170 L822 170 L822 90 L826 90 L826 82 Q832 73 838 82 L838 90 L842 90 L842 170 L848 170 L848 120 L862 120 L862 170 L868 170 L868 96 L872 96 L872 76 L876 76 L876 60 L880 60 L881 38 L882 60 L886 60 L886 76 L890 76 L890 96 L894 96 L894 170 L902 170 L910 63 L914 63 L914 27 L914 63 L925 63 L925 31 L925 63 L930 63 L938 170 L946 170 L946 62 L968 62 L968 170 L974 170 L974 100 L978 100 L978 92 L984 82 L984 72 L984 82 L990 92 L990 100 L994 100 L994 170 L1000 170 L1000 140 L1006 140 L1006 126 L1018 126 L1018 170 L1024 170 L1024 140 L1044 140 L1044 170 L1050 170 L1050 150 L1068 150 L1068 170 L1074 170 L1074 156 L1090 156 L1090 170 L1200 170" />
+          <!-- Seney Hall: walls, eaves, dormer, doors and windows -->
+          <path class="detail seney" d="M183 170 L183 86 M243 170 L243 78 M183 90 L243 90 M243 78 L285 78 M161.5 60 L161.5 56 L166.5 49 L171.5 56 L171.5 60 M150 86 L183 86 M166.5 74 L166.5 69.5 M166.5 74 L169.5 75.5 M159 105 L159 94 A2 2 0 0 1 163 94 L163 105 M170 105 L170 94 A2 2 0 0 1 174 94 L174 105 M159 131 L159 120 A2 2 0 0 1 163 120 L163 131 M170 131 L170 120 A2 2 0 0 1 174 120 L174 131 M159 157 L159 146 A2 2 0 0 1 163 146 L163 157 M170 157 L170 146 A2 2 0 0 1 174 146 L174 157 M193 170 L193 159 A5 5 0 0 1 203 159 L203 170 M208 170 L208 159 A5 5 0 0 1 218 159 L218 170 M223 170 L223 159 A5 5 0 0 1 233 159 L233 170 M202.5 144 L202.5 102.5 A2.5 2.5 0 0 1 207.5 102.5 L207.5 144 M210.5 144 L210.5 102.5 A2.5 2.5 0 0 1 215.5 102.5 L215.5 144 M218.5 144 L218.5 102.5 A2.5 2.5 0 0 1 223.5 102.5 L223.5 144 M190 114 L190 102 A2 2 0 0 1 194 102 L194 114 M232 114 L232 102 A2 2 0 0 1 236 102 L236 114 M190 138 L190 126 A2 2 0 0 1 194 126 L194 138 M232 138 L232 126 A2 2 0 0 1 236 126 L236 138 M249 78 L264 60 L279 78 M261 76 L261 69 A3 3 0 0 1 267 69 L267 76 M256 103 L256 92 A2 2 0 0 1 260 92 L260 103 M268 103 L268 92 A2 2 0 0 1 272 92 L272 103 M256 129 L256 118 A2 2 0 0 1 260 118 L260 129 M268 129 L268 118 A2 2 0 0 1 272 118 L272 129 M256 155 L256 144 A2 2 0 0 1 260 144 L260 155 M268 155 L268 144 A2 2 0 0 1 272 144 L272 155" />
+          <!-- Hancock X-bracing: draws in bay by bay, bottom to top, after the line passes -->
+          <g class="detail hancock">
+            <path pathLength="1" style="animation-delay:2.70s" d="M902.0 170.0 L936.4 148.6" />
+            <path pathLength="1" style="animation-delay:2.70s" d="M938.0 170.0 L903.6 148.6" />
+            <path pathLength="1" style="animation-delay:2.70s" d="M903.6 148.6 L936.4 148.6" />
+            <path pathLength="1" style="animation-delay:2.82s" d="M903.6 148.6 L934.8 127.2" />
+            <path pathLength="1" style="animation-delay:2.82s" d="M936.4 148.6 L905.2 127.2" />
+            <path pathLength="1" style="animation-delay:2.82s" d="M905.2 127.2 L934.8 127.2" />
+            <path pathLength="1" style="animation-delay:2.94s" d="M905.2 127.2 L933.2 105.8" />
+            <path pathLength="1" style="animation-delay:2.94s" d="M934.8 127.2 L906.8 105.8" />
+            <path pathLength="1" style="animation-delay:2.94s" d="M906.8 105.8 L933.2 105.8" />
+            <path pathLength="1" style="animation-delay:3.06s" d="M906.8 105.8 L931.6 84.4" />
+            <path pathLength="1" style="animation-delay:3.06s" d="M933.2 105.8 L908.4 84.4" />
+            <path pathLength="1" style="animation-delay:3.06s" d="M908.4 84.4 L931.6 84.4" />
+            <path pathLength="1" style="animation-delay:3.18s" d="M908.4 84.4 L930.0 63.0" />
+            <path pathLength="1" style="animation-delay:3.18s" d="M931.6 84.4 L910.0 63.0" />
+          </g>
+          <!-- Seney Hall's clock face -->
+          <circle class="clock" cx="166.5" cy="74" r="7" />
+          <!-- Oxford College, where we started dating -->
+          <circle class="here start" cx="166.5" cy="17" r="4.5" />
+          <text class="here-label start" x="166.5" y="3" text-anchor="middle">Oxford College</text>
+          <!-- 200 S. Michigan, 22nd floor -->
+          <circle class="here end" cx="1034" cy="131" r="4.5" />
+          <text class="here-label end" x="1043" y="135" text-anchor="start">The Cliff Dwellers</text>
+        </svg>
+        <figcaption>
+          <span>Met in Oxford, Georgia</span>
+          <span>Married in Chicago</span>
+        </figcaption>
+      </figure>
+    </header>
+
+    <main>
+
+      <section class="part" id="story" aria-labelledby="story-h">
+        <h2 id="story-h">Our story</h2>
+        <div class="body">
+          <p>We started dating at Oxford College in Oxford, Georgia.</p>
+          <p>We got engaged on the Lovers Leap trail, high above the French Broad River outside Hot Springs, North Carolina.</p>
+          <p>We’re getting married at The Cliff Dwellers, an arts club founded in 1907 that sits on the 22nd floor at Michigan and Adams and looks out over Millennium Park and Lake Michigan.</p>
+        </div>
+      </section>
+
+      <section class="part" id="day" aria-labelledby="day-h">
+        <h2 id="day-h">The day</h2>
+        <div class="body">
+          <p class="date-line">Saturday, <span class="fill">month day, year</span></p>
+          <ol class="day">
+            <li>
+              <span class="time fill">5:00 pm</span>
+              <div>
+                <h3>Ceremony</h3>
+                <p>We’ll post the ceremony location here soon.</p>
+              </div>
+            </li>
+            <li>
+              <span class="time fill">6:00 pm</span>
+              <div>
+                <h3>Cocktails</h3>
+                <p>On the 22nd floor at The Cliff Dwellers.</p>
+              </div>
+            </li>
+            <li>
+              <span class="time fill">7:00 pm</span>
+              <div>
+                <h3>Dinner and toasts</h3>
+                <p>A seated dinner at the club, with the lake out the windows.</p>
+              </div>
+            </li>
+            <li>
+              <span class="time fill">10:00 pm</span>
+              <div>
+                <h3>After-party</h3>
+                <p>A shuttle will run from the club to <span class="fill">bar name</span> for drinks and dancing.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="part" id="travel" aria-labelledby="travel-h">
+        <h2 id="travel-h">Getting there</h2>
+        <div class="body">
+          <h3>The Cliff Dwellers</h3>
+          <address>
+            200 S. Michigan Ave., 22nd floor<br>
+            Chicago, IL 60604
+          </address>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Cliff%20Dwellers%2C%20200%20S%20Michigan%20Ave%2C%20Chicago%2C%20IL%2060604" target="_blank" rel="noopener">Open in Google Maps</a></p>
+          <p>The building is on the corner of Michigan Avenue and Adams Street, across from the Art Institute. Take the elevator in the lobby up to the 22nd floor.</p>
+
+          <dl class="ways">
+            <dt>By train</dt>
+            <dd>The Brown, Green, Orange and Pink Lines stop at Adams/Wabash, one block west. The Red and Blue Lines stop at Jackson, a few blocks away.</dd>
+            <dt>By car</dt>
+            <dd>Ask your driver for Michigan and Adams. If you’re driving yourself, the public garages under Millennium Park and Grant Park are a short walk away.</dd>
+            <dt>Flying in</dt>
+            <dd>Both airports connect to the Loop by train: the Blue Line from O’Hare and the Orange Line from Midway.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="part" id="stay" aria-labelledby="stay-h">
+        <h2 id="stay-h">Where to stay</h2>
+        <div class="body">
+          <p>We’re holding a block of rooms at <span class="fill">hotel name</span>. Book by <span class="fill">date</span> and mention our wedding to get the group rate.</p>
+          <p><a href="#" class="fill">Book a room</a></p>
+        </div>
+      </section>
+
+      <section class="part" id="rsvp" aria-labelledby="rsvp-h">
+        <h2 id="rsvp-h">RSVP</h2>
+        <div class="body">
+          <p>Please reply by <span class="fill">date</span> so we can give the club a final count.</p>
+          <a class="button" href="#" target="_blank" rel="noopener">RSVP online</a>
+          <p style="margin-top:1rem"><span class="fill">Paste your Google Form link into the button above.</span></p>
+        </div>
+      </section>
+
+      <section class="part" id="registry" aria-labelledby="registry-h">
+        <h2 id="registry-h">Registry</h2>
+        <div class="body">
+          <p>Having you there is the gift. If you’d like to give something anyway, our registry is at <a href="#" class="fill">registry link</a>.</p>
+        </div>
+      </section>
+
+      <section class="part faq" id="questions" aria-labelledby="questions-h">
+        <h2 id="questions-h">Questions</h2>
+        <div class="body">
+          <details>
+            <summary>What should I wear?</summary>
+            <p><span class="fill">Dress code, e.g. cocktail attire.</span></p>
+          </details>
+          <details>
+            <summary>Can I bring a guest?</summary>
+            <p><span class="fill">Your invitation lists everyone we’ve saved a seat for.</span></p>
+          </details>
+          <details>
+            <summary>Are kids invited?</summary>
+            <p><span class="fill">Your answer.</span></p>
+          </details>
+          <details>
+            <summary>Is the venue accessible?</summary>
+            <p>The club is on the 22nd floor and reached by elevator. If you have any access needs, tell us when you RSVP and we’ll plan around them.</p>
+          </details>
+          <details>
+            <summary>Who do I ask about anything else?</summary>
+            <p>Email us at <span class="fill">email address</span>.</p>
+          </details>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Dylan &amp; Alyson. See you in Chicago.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
