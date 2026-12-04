@@ -139,9 +139,9 @@
       flex: none;
     }
 
-    /* Only shown once someone says they're coming */
-    .if-attending[hidden] { display: none; }
-    .if-attending {
+    /* Follow-up questions, shown only after a "yes" */
+    .branch[hidden] { display: none; }
+    .branch {
       padding: 1.6rem 0 0.1rem 1.25rem;
       margin: -0.6rem 0 1.9rem;
       border-left: 2px solid var(--rule);
@@ -232,14 +232,7 @@
             <span class="error" id="attending-error" aria-live="polite"></span>
           </fieldset>
 
-          <div class="if-attending" id="if-attending" hidden>
-            <div class="field">
-              <label class="q" for="party">Who’s coming?</label>
-              <span class="hint" id="party-hint">Names of everyone in your party, including you.</span>
-              <textarea id="party" name="party" rows="3" aria-describedby="party-hint party-error"></textarea>
-              <span class="error" id="party-error" aria-live="polite"></span>
-            </div>
-
+          <div class="branch" id="if-attending" hidden>
             <fieldset id="entree-group" aria-describedby="entree-hint entree-error">
               <legend>What entrée would you prefer at our wedding?</legend>
               <span class="hint" id="entree-hint">Each entrée comes with a starter salad, dinner rolls, and coffee.</span>
@@ -250,6 +243,33 @@
               </div>
               <span class="error" id="entree-error" aria-live="polite"></span>
             </fieldset>
+
+            <fieldset id="plusone-group" aria-describedby="plusone-error">
+              <legend>Are you also RSVPing for a plus-one?</legend>
+              <div class="choices">
+                <label><input type="radio" name="plusone" value="Yes"> Yes</label>
+                <label><input type="radio" name="plusone" value="No"> No, just me</label>
+              </div>
+              <span class="error" id="plusone-error" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="branch" id="if-plusone" hidden>
+              <div class="field">
+                <label class="q" for="plusone_name">Your plus-one’s name</label>
+                <input type="text" id="plusone_name" name="plusone_name" autocomplete="off" aria-describedby="plusone_name-error">
+                <span class="error" id="plusone_name-error" aria-live="polite"></span>
+              </div>
+
+              <fieldset id="plusone_entree-group" aria-describedby="plusone_entree-error">
+                <legend>What entrée would your plus-one prefer?</legend>
+                <div class="choices">
+                  <label><input type="radio" name="plusone_entree" value="Chicken"> Napa Valley Chicken Breast with a Red Wine and Wild Mushroom Sauce</label>
+                  <label><input type="radio" name="plusone_entree" value="Filet &amp; Salmon"> Petite Filet Mignon and Grilled Salmon Filet Duo</label>
+                  <label><input type="radio" name="plusone_entree" value="Vegan"> Grilled Vegetables, Portabella Mushroom, Quinoa (Vegan)</label>
+                </div>
+                <span class="error" id="plusone_entree-error" aria-live="polite"></span>
+              </fieldset>
+            </div>
 
             <fieldset>
               <legend>Coming to the after-party?</legend>
@@ -263,6 +283,7 @@
 
             <div class="field">
               <label class="q" for="dietary">Dietary needs or allergies <span class="optional">(optional)</span></label>
+              <span class="hint">For you or your plus-one.</span>
               <textarea id="dietary" name="dietary" rows="2"></textarea>
             </div>
           </div>
@@ -303,21 +324,22 @@
 
     const form = document.getElementById("rsvp-form");
     const ifAttending = document.getElementById("if-attending");
+    const ifPlusOne = document.getElementById("if-plusone");
     const sendBtn = document.getElementById("send");
     const sendError = document.getElementById("send-error");
     const done = document.getElementById("done");
 
     if (!RSVP_ENDPOINT) document.getElementById("not-connected").hidden = false;
 
-    // Show the party, after-party and dietary questions only for a "yes"
-    form.addEventListener("change", (e) => {
-      if (e.target.name === "entree") showError("entree", "");
-      if (e.target.name !== "attending") return;
-      ifAttending.hidden = e.target.value !== "Yes";
-      showError("attending", "");
-    });
+    const RADIO_GROUPS = ["attending", "entree", "plusone", "plusone_entree"];
 
-    const RADIO_GROUPS = ["attending", "entree"];
+    // Follow-up questions appear only after a "yes": the rest of the form after
+    // "Can you make it?", and the plus-one's name and entrée after "plus-one?"
+    form.addEventListener("change", (e) => {
+      if (RADIO_GROUPS.includes(e.target.name)) showError(e.target.name, "");
+      if (e.target.name === "attending") ifAttending.hidden = e.target.value !== "Yes";
+      if (e.target.name === "plusone") ifPlusOne.hidden = e.target.value !== "Yes";
+    });
 
     function showError(field, message) {
       const el = document.getElementById(field + "-error");
@@ -335,8 +357,14 @@
       const email = data.get("email").trim();
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push(["email", "Check your email address, or leave it blank."]);
       if (!data.get("attending")) problems.push(["attending", "Choose whether you can make it."]);
-      if (data.get("attending") === "Yes" && !data.get("party").trim()) problems.push(["party", "List everyone who’s coming, including you."]);
-      if (data.get("attending") === "Yes" && !data.get("entree")) problems.push(["entree", "Choose an entrée."]);
+      if (data.get("attending") === "Yes") {
+        if (!data.get("entree")) problems.push(["entree", "Choose an entrée."]);
+        if (!data.get("plusone")) problems.push(["plusone", "Let us know whether you’re bringing a plus-one."]);
+        if (data.get("plusone") === "Yes") {
+          if (!data.get("plusone_name").trim()) problems.push(["plusone_name", "Enter your plus-one’s name."]);
+          if (!data.get("plusone_entree")) problems.push(["plusone_entree", "Choose an entrée for your plus-one."]);
+        }
+      }
       return problems;
     }
 
@@ -348,7 +376,7 @@
       e.preventDefault();
       sendError.textContent = "";
       const data = new FormData(form);
-      ["name", "email", "attending", "party", "entree"].forEach((f) => showError(f, ""));
+      ["name", "email", "attending", "entree", "plusone", "plusone_name", "plusone_entree"].forEach((f) => showError(f, ""));
 
       const problems = validate(data);
       if (problems.length) {
@@ -358,8 +386,9 @@
         return;
       }
 
-      // Not coming: don't send answers to the questions they never saw
-      if (data.get("attending") !== "Yes") ["party", "entree", "afterparty", "dietary"].forEach((f) => data.delete(f));
+      // Don't send answers to questions that ended up hidden
+      if (data.get("attending") !== "Yes") ["entree", "plusone", "plusone_name", "plusone_entree", "afterparty", "dietary"].forEach((f) => data.delete(f));
+      if (data.get("plusone") !== "Yes") ["plusone_name", "plusone_entree"].forEach((f) => data.delete(f));
 
       sendBtn.disabled = true;
       sendBtn.textContent = "Sending…";
@@ -384,11 +413,12 @@
     function showDone(data) {
       const first = data.get("name").trim().split(/\s+/)[0];
       const coming = data.get("attending") === "Yes";
+      const both = data.get("plusone") === "Yes";
       document.getElementById("done-title").textContent = coming
         ? `Thank you, ${first}.`
         : `Thanks for letting us know, ${first}.`;
       document.getElementById("done-body").textContent = coming
-        ? "We’ve got your RSVP and can’t wait to celebrate with you on July 17."
+        ? `We’ve got your RSVP and can’t wait to celebrate with ${both ? "you both" : "you"} on July 17.`
         : "We’ll miss you, and we’re grateful you told us.";
       form.hidden = true;
       document.getElementById("not-connected").hidden = true;
