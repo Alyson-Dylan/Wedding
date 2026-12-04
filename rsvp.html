@@ -93,9 +93,12 @@
     .intro .when { color: var(--sage); font-style: italic; }
 
     /* Stencil from the Chicago Stock Exchange, above the form */
-    .stencil { margin: 0 0 2.5rem; max-width: var(--measure); }
+    .stencil { margin: clamp(2.5rem, 6vh, 4rem) 0 0; }
+    .stencil + .rsvp { padding-top: clamp(2.5rem, 6vh, 4rem); }
     .stencil img { display: block; width: 100%; height: auto; border-radius: 2px; }
-    .stencil figcaption { margin-top: 0.6rem; color: var(--sage); font-style: italic; font-size: 0.88em; line-height: 1.5; }
+    .stencil figcaption { margin-top: 0.6rem; max-width: var(--measure); color: var(--sage); font-style: italic; font-size: 0.88em; line-height: 1.5; }
+    /* On phones, keep the band tall enough to read as a pattern: crop the sides instead of shrinking it */
+    @media (max-width: 40rem) { .stencil img { height: 110px; object-fit: cover; } }
 
     /* ---------- Form ---------- */
     form { max-width: var(--measure); }
@@ -204,6 +207,12 @@
       <a class="back" href="./">Back to the wedding site</a>
     </header>
 
+      <figure class="stencil">
+          <img src="stock-exchange-stencil.webp" width="1194" height="151"
+               alt="A band of Louis Sullivan’s stenciled pattern: interlocking diamonds in ochre, olive green and rust">
+          <figcaption>Wall stencil in the Club’s elevator foyer, saved from the 1972 demolition of the 1894 Chicago Stock Exchange, a landmark designed by Cliff Dweller Louis Sullivan.</figcaption>
+        </figure>
+
     <main class="rsvp">
       <div class="intro">
         <h1>RSVP</h1>
@@ -212,12 +221,6 @@
       </div>
 
       <div class="body">
-        <figure class="stencil">
-          <img src="stock-exchange-stencil.webp" width="1194" height="151"
-               alt="A band of Louis Sullivan’s stenciled pattern: interlocking diamonds in ochre, olive green and rust">
-          <figcaption>Wall stencil in the Club’s elevator foyer, saved from the 1972 demolition of the 1894 Chicago Stock Exchange, a landmark designed by Cliff Dweller Louis Sullivan.</figcaption>
-        </figure>
-
         <p class="not-connected fill" id="not-connected" hidden>Preview: this form isn’t connected to your Google Sheet yet, so replies won’t be saved. The README explains how to connect it.</p>
 
         <form id="rsvp-form" novalidate>
