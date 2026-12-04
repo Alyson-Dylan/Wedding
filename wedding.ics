@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alyson and Dylan//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:20270717-alyson-dylan-wedding@cliffdwellers-chicago
+DTSTAMP:20261204T002300Z
+DTSTART:20270717T213000Z
+DTEND:20270718T060000Z
+SUMMARY:Alyson & Dylan’s wedding
+LOCATION:The Cliff Dwellers\, 200 S. Michigan Ave.\, 22nd floor\, Chicago\,
+  IL 60604
+DESCRIPTION:Please arrive by 4:30 pm. Ceremony at 5:00 pm\, then cocktails\
+ , dinner and the after-party. Shuttles return to the hotel block at 1:00 a
+ m. Cocktail attire.
+END:VEVENT
+END:VCALENDAR
