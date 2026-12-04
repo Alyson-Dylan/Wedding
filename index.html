@@ -221,6 +221,10 @@
     .button:hover { background: var(--ink); color: var(--paper); }
     .button.fill { color: var(--paper); border-bottom-color: var(--ochre); background: var(--lake); }
 
+    /* Venue logo in Getting there */
+    .part .venue-logo { margin-bottom: 0.8rem; }
+    .venue-logo img { display: block; width: min(18rem, 100%); height: auto; }
+
     /* Dress code */
     .lead { font-size: 1.2em; }
 
@@ -337,7 +341,7 @@
       <section class="part" id="travel" aria-labelledby="travel-h">
         <h2 id="travel-h">Getting there</h2>
         <div class="body">
-          <h3>The Cliff Dwellers</h3>
+          <h3 class="venue-logo"><img src="logo_horiz_500.webp" alt="The Cliff Dwellers" width="500" height="100"></h3>
           <address>
             200 S. Michigan Ave., 22nd floor<br>
             Chicago, IL 60604
@@ -372,13 +376,6 @@
         </div>
       </section>
 
-      <section class="part" id="registry" aria-labelledby="registry-h">
-        <h2 id="registry-h">Registry</h2>
-        <div class="body">
-          <p>Having you there is the gift. If you’d like to give something anyway, our registry is <a href="https://withjoy.com/dylan-and-alyson/registry" target="_blank" rel="noopener">on Joy</a>.</p>
-        </div>
-      </section>
-
       <section class="part" id="dress" aria-labelledby="dress-h">
         <h2 id="dress-h">Dress code</h2>
         <div class="body">
@@ -388,6 +385,13 @@
             <dt>The after-party</dt>
             <dd>If you’re coming along to the bar, bring shoes you can dance in.</dd>
           </dl>
+        </div>
+      </section>
+
+      <section class="part" id="registry" aria-labelledby="registry-h">
+        <h2 id="registry-h">Registry</h2>
+        <div class="body">
+          <p>Having you there is the gift. If you’d like to give something anyway, our registry is <a href="https://withjoy.com/dylan-and-alyson/registry" target="_blank" rel="noopener">on Joy</a>.</p>
         </div>
       </section>
 
