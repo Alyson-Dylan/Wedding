@@ -6,8 +6,15 @@
   <title>Alyson &amp; Dylan</title>
   <meta name="description" content="Alyson and Dylan are getting married in Chicago. The day, travel, places to stay and how to RSVP.">
   <meta property="og:title" content="Alyson &amp; Dylan are getting married">
-  <meta property="og:description" content="The day, travel, places to stay and how to RSVP.">
+  <meta property="og:description" content="Saturday, July 17, 2027, at The Cliff Dwellers in Chicago. The day, travel, places to stay and how to RSVP.">
   <meta property="og:type" content="website">
+  <!-- Link previews: these need the full live address of the site -->
+  <meta property="og:url" content="https://alyson-dylan.github.io/Wedding/">
+  <meta property="og:image" content="https://alyson-dylan.github.io/Wedding/share-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alyson &amp; Dylan, July 17, 2027, The Cliff Dwellers, Chicago, over a line drawing from Oxford College to the Chicago skyline">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#EEF1EF">
   <!-- Keeps the site out of search results. Guests get the link from you. -->
   <meta name="robots" content="noindex, nofollow">
@@ -221,6 +228,11 @@
     .button:hover { background: var(--ink); color: var(--paper); }
     .button.fill { color: var(--paper); border-bottom-color: var(--ochre); background: var(--lake); }
 
+    /* Calendar buttons under the date */
+    .cal { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: -0.5rem 0 2rem; }
+    .button.quiet { margin-top: 0; background: transparent; color: var(--lake); box-shadow: inset 0 0 0 1px var(--lake); }
+    .button.quiet:hover { background: var(--lake); color: var(--paper); }
+
     /* Venue logo in Getting there */
     .part .venue-logo { margin-bottom: 0.8rem; }
     .venue-logo img { display: block; width: min(18rem, 100%); height: auto; }
@@ -246,6 +258,8 @@
       <a href="#stay">Where to stay</a>
       <a href="#rsvp">RSVP</a>
       <a href="#dress">Dress code</a>
+      <a href="#registry">Registry</a>
+      <a href="#chicago">Things to do</a>
     </nav>
 
     <header class="hero">
@@ -305,6 +319,11 @@
         <h2 id="day-h">The day</h2>
         <div class="body">
           <p class="date-line">Saturday, <span class="fill">July 17, 2027</span></p>
+          <!-- The calendar file and Google link both use 4:30 pm to 1:00 am. Update them if the times change. -->
+          <p class="cal">
+            <a class="button quiet" href="wedding.ics">Add to calendar</a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Alyson%20%26%20Dylan%E2%80%99s%20wedding&amp;dates=20270717T213000Z%2F20270718T060000Z&amp;details=Please%20arrive%20by%204%3A30%20pm.%20Ceremony%20at%205%3A00%20pm%2C%20then%20cocktails%2C%20dinner%20and%20the%20after-party.%20Shuttles%20return%20to%20the%20hotel%20block%20at%201%3A00%20am.%20Cocktail%20attire.&amp;location=The%20Cliff%20Dwellers%2C%20200%20S.%20Michigan%20Ave.%2C%2022nd%20floor%2C%20Chicago%2C%20IL%2060604" target="_blank" rel="noopener">Add to Google Calendar</a>
+          </p>
           <ol class="day">
             <li>
               <span class="time fill">5:00 pm</span>
@@ -332,6 +351,13 @@
               <div>
                 <h3>After-party</h3>
                 <p>A shuttle will run from the club to <span class="fill">TBD Bar</span> for drinks and dancing</p>
+              </div>
+            </li>
+            <li>
+              <span class="time fill">1:00 am</span>
+              <div>
+                <h3>Shuttles return</h3>
+                <p>Back to the hotel block</p>
               </div>
             </li>
           </ol>
@@ -392,6 +418,23 @@
         <h2 id="registry-h">Registry</h2>
         <div class="body">
           <p>Having you there is the gift. If you’d like to give something anyway, our registry is <a href="https://withjoy.com/dylan-and-alyson/registry" target="_blank" rel="noopener">on Joy</a>.</p>
+        </div>
+      </section>
+
+      <section class="part" id="chicago" aria-labelledby="chicago-h">
+        <h2 id="chicago-h">Things to do in Chicago</h2>
+        <div class="body">
+          <p>If you’re making a weekend of it, here are a few ideas. Most are a short walk from the club.</p>
+          <dl class="ways">
+            <dt>Across the street</dt>
+            <dd>The Art Institute of Chicago is right across Michigan Avenue and is famous for its Impressionist paintings. Next door, Millennium Park has Cloud Gate (the Bean) and the Pritzker Pavilion, where the Grant Park Music Festival holds free outdoor classical concerts all summer. Bring a blanket for the lawn.</dd>
+            <dt>On the river</dt>
+            <dd>The Chicago Architecture Center’s 90-minute river cruise, led by volunteer docents, is the classic way to see the skyline. Boats leave from the Riverwalk just off Michigan Avenue, so book ahead for a summer weekend. Afterward, stay on the Riverwalk for a drink by the water.</dd>
+            <dt>Up north</dt>
+            <dd>Lincoln Park Zoo is free every day of the year. Pair it with a walk along the lake to North Avenue Beach for a classic view back at the skyline, or catch a game at Wrigley Field if the Cubs are home.</dd>
+            <dt>Eat like a local</dt>
+            <dd>Deep-dish pizza at Lou Malnati’s or Pequod’s, an Italian beef at Al’s #1, or a Chicago-style hot dog (no ketchup).</dd>
+          </dl>
         </div>
       </section>
 
