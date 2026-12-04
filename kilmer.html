@@ -121,6 +121,15 @@
       background: radial-gradient(circle, #FFD6D0 0 18%, #FF3B2F 40%, rgba(255, 59, 47, 0.25) 70%, transparent 72%);
       box-shadow: 0 0 18px 6px rgba(255, 59, 47, 0.55);
     }
+    /* Invisible extra margin around each target, so near-misses still count */
+    .target::after { content: ""; position: absolute; inset: -22%; border-radius: 50%; }
+    /* The golden nose: rare, quick, worth three */
+    .target.gold {
+      filter: sepia(0.55) saturate(1.7) brightness(1.12);
+      box-shadow: 0 0 0 4px #E6CB86, 0 0 28px 10px rgba(230, 203, 134, 0.85);
+    }
+    /* Shrinking away, but still boopable for a moment */
+    .target.leaving { animation: fading 0.17s linear forwards; }
     .target.gone { animation: vanish 0.15s ease-in forwards; pointer-events: none; }
 
     .pop {
@@ -135,6 +144,8 @@
       white-space: nowrap;
     }
     .pop.bad { color: #FFB4A8; }
+    .pop.good { color: #F3DFA6; }
+    .pop.banner { font-size: clamp(1.8rem, 1.2rem + 3vw, 3.4rem); animation-duration: 1.3s; }
 
     /* Start and game-over card, laid over the photo */
     .panel {
@@ -220,6 +231,7 @@
     }
     @keyframes appear { from { transform: translate(-50%, -50%) scale(0.2); } to { transform: translate(-50%, -50%) scale(1); } }
     @keyframes vanish { to { transform: translate(-50%, -50%) scale(0); opacity: 0; } }
+    @keyframes fading { to { transform: translate(-50%, -50%) scale(0.85); opacity: 0.35; } }
     @keyframes shake {
       0%, 100% { transform: rotate(-1.2deg) translateX(0); }
       25% { transform: rotate(-1.2deg) translateX(-8px); }
@@ -231,7 +243,8 @@
       100% { opacity: 0; transform: translate(-50%, -160%) scale(1); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .target, .target.gone, .frame.ouch { animation: none; }
+      .target, .target.gone, .target.leaving, .frame.ouch { animation: none; }
+      .target.leaving { opacity: 0.5; }
       .pop { animation: none; opacity: 0.9; transition: opacity 0.6s; }
     }
   </style>
@@ -256,7 +269,7 @@
           <div class="panel" id="panel">
             <div class="card" id="card">
               <h2>Boop the nose</h2>
-              <p>It won’t hold still. Boop it before it gets away, and it gets faster every time. Leave the red dot alone. You have three whiskers.</p>
+              <p>It won’t hold still. Boop it before it gets away, and it gets faster every time. Golden noses are worth three. Leave the red dot alone. You have three whiskers.</p>
               <button class="button" id="start" type="button">Start booping</button>
             </div>
           </div>
@@ -296,7 +309,13 @@
     ];
     const HITS = ["boop!", "boop!", "boop!", "bip!", "bop!", "mrrp!"];
 
-    let score, lives, life, playing = false, current = null, timer = null;
+    // Timing, in milliseconds
+    const START_LIFE = 1400;   // how long the first nose stays up
+    const MIN_LIFE = 560;      // it never gets faster than this
+    const SPEEDUP = 0.965;     // each boop makes the next nose this much quicker
+    const GRACE = 170;         // a nose can still be booped while it shrinks away
+
+    let score, lives, streakSinceRegrow, playing = false, current = null, timer = null, graceTimer = null;
 
     // Best score survives a reload where the browser allows it
     let best = 0;
@@ -309,20 +328,27 @@
       livesEl.setAttribute("aria-label", `${lives} whisker${lives === 1 ? "" : "s"} left`);
     }
 
-    function pop(text, x, y, bad) {
+    function pop(text, x, y, kind) {
       const el = document.createElement("span");
-      el.className = "pop" + (bad ? " bad" : "");
+      el.className = "pop" + (kind ? " " + kind : "");
       el.textContent = text;
       el.style.left = x + "px";
       el.style.top = y + "px";
       stage.appendChild(el);
-      setTimeout(() => el.remove(), 900);
+      setTimeout(() => el.remove(), 1300);
+    }
+    function popCenter(text, kind) { pop(text, stage.clientWidth / 2, stage.clientHeight / 2, kind); }
+
+    function lifeFor(kind) {
+      const base = Math.max(MIN_LIFE, START_LIFE * Math.pow(SPEEDUP, score));
+      return kind === "gold" ? Math.max(MIN_LIFE, base * 0.8) : kind === "dot" ? 950 : base;
     }
 
     function clearTarget() {
-      clearTimeout(timer);
+      clearTimeout(timer); clearTimeout(graceTimer);
       if (current) {
         const old = current;
+        old.classList.remove("leaving");
         old.classList.add("gone");
         setTimeout(() => old.remove(), 160);
         current = null;
@@ -331,68 +357,93 @@
 
     function spawn() {
       if (!playing) return;
-      const decoy = score >= 3 && Math.random() < 0.2;
+      const r = Math.random();
+      const kind = score >= 3 && r < 0.18 ? "dot" : score >= 5 && r < 0.26 ? "gold" : "nose";
       const t = document.createElement("button");
       t.type = "button";
-      t.className = "target" + (decoy ? " dot" : "");
-      t.setAttribute("aria-label", decoy ? "The red dot. Don't boop it." : "The nose. Boop it!");
+      t.className = "target" + (kind === "nose" ? "" : " " + kind);
+      t.setAttribute("aria-label", kind === "dot" ? "The red dot. Don't boop it." : kind === "gold" ? "The golden nose. Boop it for three!" : "The nose. Boop it!");
+      t.dataset.kind = kind;
       // Random spot, kept away from the edges
       t.style.left = (12 + Math.random() * 76) + "%";
       t.style.top = (16 + Math.random() * 68) + "%";
-      t.addEventListener("click", (e) => { e.stopPropagation(); decoy ? hitDot(t) : hitNose(t); });
+      // Count the boop the moment it's pressed, not when the finger or button comes back up
+      t.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); hit(t); });
+      t.addEventListener("click", (e) => { e.stopPropagation(); if (e.detail === 0) hit(t); });   // keyboard
       stage.appendChild(t);
       current = t;
 
-      if (decoy) {
-        timer = setTimeout(() => { clearTarget(); spawn(); }, 900);       // ignoring it is correct
-      } else {
-        timer = setTimeout(() => missNose(t), life);
-      }
+      timer = setTimeout(() => {
+        if (kind === "dot") { clearTarget(); return spawn(); }        // ignoring the dot is correct
+        t.classList.add("leaving");                                   // still boopable for a moment
+        graceTimer = setTimeout(() => escaped(t), GRACE);
+      }, lifeFor(kind));
     }
 
     function center(el) { return [el.offsetLeft, el.offsetTop]; }
 
-    function hitNose(t) {
-      if (!playing || t !== current) return;
-      score += 1;
-      scoreEl.textContent = score;
-      pop(HITS[Math.floor(Math.random() * HITS.length)], ...center(t));
-      life = Math.max(420, life * 0.94);                                    // faster every boop
+    function hit(t) {
+      if (!playing || t !== current || t.dataset.done) return;
+      t.dataset.done = "1";
+      const kind = t.dataset.kind;
+      const [x, y] = center(t);
       clearTarget();
+
+      if (kind === "dot") {
+        pop("you booped the red dot", x, y, "bad");
+        return loseWhisker();
+      }
+
+      const before = score;
+      const points = kind === "gold" ? 3 : 1;
+      score += points;
+      streakSinceRegrow += points;
+      scoreEl.textContent = score;
+      pop(kind === "gold" ? "golden boop! +3" : HITS[Math.floor(Math.random() * HITS.length)], x, y, kind === "gold" ? "good" : "");
+
+      // Every 10 boops: it speeds up, and we say so
+      if (Math.floor(score / 10) > Math.floor(before / 10)) {
+        setTimeout(() => popCenter(`${Math.floor(score / 10) * 10} boops. Faster!`, "good banner"), 120);
+      }
+      // Every 15 boops since the last regrowth: get a whisker back
+      if (streakSinceRegrow >= 15 && lives < LIVES) {
+        streakSinceRegrow = 0; lives += 1; showLives();
+        setTimeout(() => popCenter("a whisker grew back", "good"), 500);
+      }
       setTimeout(spawn, 220);
     }
 
-    function hitDot(t) {
-      if (!playing || t !== current) return;
-      pop("you booped the red dot", ...center(t), true);
+    function escaped(t) {
+      if (!playing || t !== current || t.dataset.done) return;
+      t.dataset.done = "1";
+      const [x, y] = center(t);
       clearTarget();
-      loseWhisker();
-    }
-
-    function missNose(t) {
-      if (!playing || t !== current) return;
-      pop("too slow!", ...center(t), true);
-      clearTarget();
+      if (t.dataset.kind === "gold") {                               // missing the bonus costs nothing
+        pop("the golden nose got away", x, y, "bad");
+        return setTimeout(spawn, 300);
+      }
+      pop("too slow!", x, y, "bad");
       loseWhisker();
     }
 
     function loseWhisker() {
       lives -= 1;
+      streakSinceRegrow = 0;
       showLives();
       frame.classList.remove("ouch"); void frame.offsetWidth; frame.classList.add("ouch");
       if (lives <= 0) return gameOver();
-      setTimeout(spawn, 450);
+      setTimeout(spawn, 500);
     }
 
-    // Booping the photo anywhere but the nose
-    stage.addEventListener("click", (e) => {
-      if (!playing) return;
+    // Booping the photo anywhere but the nose: no penalty, just a note
+    stage.addEventListener("pointerdown", (e) => {
+      if (!playing || e.target !== stage) return;
       const r = stage.getBoundingClientRect();
-      pop("that’s not the nose", e.clientX - r.left, e.clientY - r.top, true);
+      pop("that’s not the nose", e.clientX - r.left, e.clientY - r.top, "bad");
     });
 
     function start() {
-      score = 0; lives = LIVES; life = 1300; playing = true;
+      score = 0; lives = LIVES; streakSinceRegrow = 0; playing = true;
       scoreEl.textContent = 0; showLives();
       panel.hidden = true;
       frame.classList.add("playing");
