@@ -92,6 +92,11 @@
     .rsvp h1 { font-size: clamp(2.6rem, 1.8rem + 3vw, 4rem); line-height: 1; margin-bottom: 1.25rem; }
     .intro .when { color: var(--sage); font-style: italic; }
 
+    /* Stencil from the Chicago Stock Exchange, above the form */
+    .stencil { margin: 0 0 2.5rem; max-width: var(--measure); }
+    .stencil img { display: block; width: 100%; height: auto; border-radius: 2px; }
+    .stencil figcaption { margin-top: 0.6rem; color: var(--sage); font-style: italic; font-size: 0.88em; line-height: 1.5; }
+
     /* ---------- Form ---------- */
     form { max-width: var(--measure); }
 
@@ -207,6 +212,12 @@
       </div>
 
       <div class="body">
+        <figure class="stencil">
+          <img src="stock-exchange-stencil.webp" width="1194" height="151"
+               alt="A band of Louis Sullivan’s stenciled pattern: interlocking diamonds in ochre, olive green and rust">
+          <figcaption>Wall stencil in the Club’s elevator foyer, saved from the 1972 demolition of the 1894 Chicago Stock Exchange, a landmark designed by Cliff Dweller Louis Sullivan.</figcaption>
+        </figure>
+
         <p class="not-connected fill" id="not-connected" hidden>Preview: this form isn’t connected to your Google Sheet yet, so replies won’t be saved. The README explains how to connect it.</p>
 
         <form id="rsvp-form" novalidate>
