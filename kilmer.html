@@ -78,8 +78,8 @@
     }
     .lede { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem); line-height: 1.35; max-width: 32ch; margin: 1.1rem 0 0; }
 
-    /* ---------- The exhibit ---------- */
-    .exhibit { margin: clamp(2.5rem, 7vh, 4rem) 0 0; }
+    /* ---------- The game board: the framed photo ---------- */
+    .game { margin: clamp(2.5rem, 7vh, 4rem) 0 0; }
 
     .frame {
       position: relative;
@@ -88,56 +88,80 @@
       box-shadow: 0 18px 40px -18px rgba(29, 42, 51, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
       transform: rotate(-1.2deg);
       background: #1D2A33;
-      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
-    .frame img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
-    .frame.squish img { animation: squish 0.22s ease-out; }
+    .frame img { display: block; width: 100%; height: auto; -webkit-user-drag: none; transition: filter 0.3s ease; }
+    .frame.playing img { filter: brightness(0.55) saturate(0.8); }
+    .frame.ouch { animation: shake 0.3s ease-out; }
 
-    /* The nose, as a button. It's right where you think it is. */
-    .nose {
+    .stage { position: absolute; inset: 0; overflow: hidden; }
+    .frame.playing .stage { cursor: crosshair; }
+
+    /* The nose: a circle cut from the photo itself, centered on the cat's nose */
+    .target {
       position: absolute;
-      left: 64%; top: 64%;
-      width: 22%; height: 34%;
-      border: 0; padding: 0;
-      background: transparent;
+      width: clamp(56px, 15%, 128px);
+      aspect-ratio: 1;
+      border: 3px solid var(--paper);
       border-radius: 50%;
+      padding: 0;
+      background: url("kilmers-cat.jpg") 81% 94% / 500% auto no-repeat;
+      box-shadow: 0 0 0 4px rgba(184, 134, 47, 0.75), 0 8px 18px rgba(0, 0, 0, 0.45);
       cursor: pointer;
+      transform: translate(-50%, -50%) scale(1);
+      animation: appear 0.16s ease-out;
     }
+    /* The decoy: the red dot. Leave it alone. */
+    .target.dot {
+      width: clamp(26px, 4%, 36px);
+      border: 0;
+      background: radial-gradient(circle, #FFD6D0 0 18%, #FF3B2F 40%, rgba(255, 59, 47, 0.25) 70%, transparent 72%);
+      box-shadow: 0 0 18px 6px rgba(255, 59, 47, 0.55);
+    }
+    .target.gone { animation: vanish 0.15s ease-in forwards; pointer-events: none; }
 
-    .boop-pop {
+    .pop {
       position: absolute;
       pointer-events: none;
       font-style: italic;
-      font-size: clamp(1.4rem, 1rem + 2vw, 2.4rem);
+      font-size: clamp(1.2rem, 0.9rem + 1.6vw, 2.2rem);
       color: var(--paper);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
       transform: translate(-50%, -50%);
-      animation: pop 0.9s ease-out forwards;
+      animation: rise 0.9s ease-out forwards;
       white-space: nowrap;
     }
+    .pop.bad { color: #FFB4A8; }
 
-    /* Museum label, pinned slightly crooked under the painting */
-    .placard {
-      position: relative;
-      width: min(26rem, 100%);
-      margin: 2rem 0 0 auto;
-      padding: 1rem 1.25rem 1.1rem;
-      background: var(--paper);
-      box-shadow: 0 8px 20px -12px rgba(29, 42, 51, 0.5);
-      transform: rotate(0.8deg);
-      font-size: 0.85em;
-      line-height: 1.5;
+    /* Start and game-over card, laid over the photo */
+    .panel {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(29, 42, 51, 0.45);
     }
-    .placard .title { display: block; font-size: 1.25em; font-style: italic; margin-bottom: 0.2rem; }
-    .placard .meta { display: block; color: var(--sage); margin-bottom: 0.6rem; }
-    .placard .credit { display: block; color: var(--sage); margin-top: 0.6rem; font-style: italic; }
+    .panel[hidden] { display: none; }
+    .card {
+      width: min(26rem, 100%);
+      padding: clamp(1rem, 3vw, 1.6rem) clamp(1.1rem, 3vw, 1.8rem);
+      background: var(--paper);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+      transform: rotate(1.2deg);   /* undo the frame's tilt, plus a little extra */
+      text-align: center;
+    }
+    .card h2 { font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); line-height: 1.1; margin: 0 0 0.5rem; }
+    .card p { margin: 0 0 1rem; font-size: 0.92em; line-height: 1.45; }
+    .card .rank { font-style: italic; color: var(--lake); font-size: 1.05em; }
+    .card .best { color: var(--sage); font-style: italic; font-size: 0.85em; }
 
-    /* ---------- Boop controls ---------- */
-    .boop-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2.5rem; }
     .button {
       display: inline-block;
-      padding: 0.65em 1.5em 0.7em;
+      padding: 0.6em 1.5em 0.65em;
       background: var(--lake);
       color: var(--paper);
       border: 0;
@@ -149,21 +173,26 @@
     }
     .button:hover { background: var(--ink); }
     .button:active { transform: scale(0.96); }
-    .count { margin: 0; color: var(--sage); font-style: italic; }
-    .count strong { color: var(--ink); font-style: normal; font-weight: 400; font-variant-numeric: lining-nums; }
 
-    /* ---------- The cat's RSVP ---------- */
-    .cat-rsvp {
-      margin: clamp(3rem, 8vh, 5rem) 0 0;
-      padding-top: clamp(2rem, 5vh, 3rem);
-      border-top: 1px solid var(--rule);
-      max-width: 38rem;
+    /* Scoreboard under the photo */
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      margin: 1.6rem 0 0;
+      color: var(--sage);
+      font-style: italic;
     }
-    .cat-rsvp h2 { font-weight: 400; font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.5rem); line-height: 1.1; margin: 0 0 0.4rem; }
-    .cat-rsvp .sub { color: var(--sage); font-style: italic; margin: 0 0 1.5rem; }
-    .cat-rsvp dl { margin: 0; }
-    .cat-rsvp dt { font-style: italic; color: var(--sage); }
-    .cat-rsvp dd { margin: 0 0 1rem; }
+    .hud strong { color: var(--ink); font-style: normal; font-weight: 400; font-variant-numeric: lining-nums; }
+    .whiskers { letter-spacing: 0.15em; color: var(--ink); font-style: normal; }
+    .whiskers .lost { opacity: 0.2; }
+
+    /* Phones: a square board cropped around the cat's face, so the card fits and thumbs have room */
+    @media (max-width: 40rem) {
+      .frame img { aspect-ratio: 1; object-fit: cover; object-position: 62% 50%; }
+      .card p { font-size: 0.85em; margin-bottom: 0.8rem; }
+    }
 
     footer {
       margin-top: clamp(3rem, 8vh, 5rem);
@@ -189,23 +218,21 @@
       0%   { transform: scale(2.2) rotate(-18deg); opacity: 0; }
       100% { transform: scale(1) rotate(-7deg);    opacity: 0.85; }
     }
-    @keyframes squish {
-      0%   { transform: scale(1, 1); }
-      40%  { transform: scale(1.015, 0.975); }
-      100% { transform: scale(1, 1); }
+    @keyframes appear { from { transform: translate(-50%, -50%) scale(0.2); } to { transform: translate(-50%, -50%) scale(1); } }
+    @keyframes vanish { to { transform: translate(-50%, -50%) scale(0); opacity: 0; } }
+    @keyframes shake {
+      0%, 100% { transform: rotate(-1.2deg) translateX(0); }
+      25% { transform: rotate(-1.2deg) translateX(-8px); }
+      75% { transform: rotate(-1.2deg) translateX(8px); }
     }
-    @keyframes pop {
+    @keyframes rise {
       0%   { opacity: 0; transform: translate(-50%, -30%) scale(0.6); }
       20%  { opacity: 1; transform: translate(-50%, -60%) scale(1.1); }
       100% { opacity: 0; transform: translate(-50%, -160%) scale(1); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .frame.squish img, .boop-pop { animation: none; }
-      .boop-pop { display: none; }
-    }
-
-    @media (max-width: 30rem) {
-      .placard { margin-top: 1.5rem; }
+      .target, .target.gone, .frame.ouch { animation: none; }
+      .pop { animation: none; opacity: 0.9; transition: opacity 0.6s; }
     }
   </style>
 </head>
@@ -219,46 +246,28 @@
 
     <main>
       <h1>You found the cat.</h1>
-      <p class="lede">This page has nothing to do with the wedding. It is entirely about Kilmer’s cat, who would like to be closer to the camera.</p>
+      <p class="lede">This page has nothing to do with the wedding. It is entirely about Kilmer’s cat, whose nose will not hold still.</p>
 
-      <figure class="exhibit">
+      <section class="game" aria-label="Boop the nose, a game">
         <div class="frame" id="frame">
           <img src="kilmers-cat.jpg" width="1600" height="738"
                alt="An extremely close, blurry photo of a black-and-white cat lunging at the camera, pink nose first, whiskers everywhere.">
-          <button class="nose" id="nose" type="button" aria-label="Boop the nose"></button>
+          <div class="stage" id="stage"></div>
+
+          <div class="panel" id="panel">
+            <div class="card" id="card">
+              <h2>Boop the nose</h2>
+              <p>It won’t hold still. Boop it before it gets away, and it gets faster every time. Leave the red dot alone. You have three whiskers.</p>
+              <button class="button" id="start" type="button">Start booping</button>
+            </div>
+          </div>
         </div>
-        <figcaption class="placard">
-          <span class="title">Kilmer’s Cat, Approaching</span>
-          <span class="meta">Date unknown, probably a Tuesday. Phone camera, motion blur, one heroic whisker.</span>
-          This rare portrait captures the subject at the exact moment of maximum curiosity, roughly one inch from the lens. Scholars agree the nose is the focal point. The nose agrees.
-          <span class="credit">Gift of Kilmer. Please do not touch the art. You may boop the art.</span>
-        </figcaption>
-      </figure>
 
-      <div class="boop-bar">
-        <button class="button" id="boop" type="button">Boop the nose</button>
-        <p class="count" id="count" aria-live="polite">Nose boops so far: <strong>0</strong></p>
-      </div>
-
-      <section class="cat-rsvp" aria-labelledby="cat-rsvp-h">
-        <h2 id="cat-rsvp-h">Kilmer’s cat has RSVPed</h2>
-        <p class="sub">Nobody sent the cat an invitation. The cat RSVPed anyway.</p>
-        <dl>
-          <dt>Can you make it?</dt>
-          <dd>Yes. Will arrive early and sit on the guest book.</dd>
-          <dt>Entrée</dt>
-          <dd>The salmon half of the Petite Filet Mignon and Grilled Salmon Filet Duo. The filet half is for later.</dd>
-          <dt>Plus-one</dt>
-          <dd>The red dot.</dd>
-          <dt>Dress code</dt>
-          <dd>Already in black tie. Has never worn anything else.</dd>
-          <dt>After-party</dt>
-          <dd>Will be asleep in a cardboard box by 9:00 pm.</dd>
-          <dt>Dietary needs or allergies</dt>
-          <dd>None, but will knock the dinner rolls off the table on principle.</dd>
-          <dt>Anything else you’d like to tell us?</dt>
-          <dd>“mrrp.”</dd>
-        </dl>
+        <p class="hud" aria-live="polite">
+          <span>Boops <strong id="score">0</strong></span>
+          <span>Whiskers <span class="whiskers" id="lives" aria-label="3 whiskers left">≋≋≋</span></span>
+          <span>Best <strong id="best">0</strong></span>
+        </p>
       </section>
     </main>
 
@@ -269,63 +278,149 @@
 
   <script>
     const frame = document.getElementById("frame");
-    const nose = document.getElementById("nose");
-    const count = document.getElementById("count");
-    let boops = 0;
+    const stage = document.getElementById("stage");
+    const panel = document.getElementById("panel");
+    const card = document.getElementById("card");
+    const scoreEl = document.getElementById("score");
+    const livesEl = document.getElementById("lives");
+    const bestEl = document.getElementById("best");
 
-    const remarks = [
-      [1,   "A strong start."],
-      [5,   "The cat is allowing this."],
-      [10,  "The cat is now purring, possibly sarcastically."],
-      [20,  "The cat is reconsidering its RSVP."],
-      [35,  "The cat has filed a complaint with the Cliff Dwellers."],
-      [50,  "Okay. Go read the dress code or something."],
-      [100, "You have booped this cat one hundred times. Kilmer has been notified."],
+    const LIVES = 3;
+    const RANKS = [
+      [0,  "The cat is unimpressed."],
+      [1,  "Casual booper."],
+      [5,  "Certified nose technician."],
+      [10, "Boop sommelier."],
+      [20, "The cat now respects you."],
+      [35, "Kilmer has been notified."],
+      [50, "You are the nose."],
     ];
-    const words = ["boop!", "boop!", "boop!", "bip!", "mrrp!", "boop!", "bop!"];
+    const HITS = ["boop!", "boop!", "boop!", "bip!", "bop!", "mrrp!"];
 
-    function boop(x, y) {
-      boops += 1;
-      const remark = remarks.filter(([n]) => boops >= n).pop();
-      count.innerHTML = `Nose boops so far: <strong>${boops}</strong>${remark ? `. ${remark[1]}` : ""}`;
+    let score, lives, life, playing = false, current = null, timer = null;
 
-      frame.classList.remove("squish");
-      void frame.offsetWidth;            // restart the squish animation
-      frame.classList.add("squish");
+    // Best score survives a reload where the browser allows it
+    let best = 0;
+    try { best = Number(localStorage.getItem("kilmer-best")) || 0; } catch (e) {}
+    bestEl.textContent = best;
 
-      const pop = document.createElement("span");
-      pop.className = "boop-pop";
-      pop.textContent = words[Math.floor(Math.random() * words.length)];
-      pop.style.left = x + "px";
-      pop.style.top = y + "px";
-      frame.appendChild(pop);
-      setTimeout(() => pop.remove(), 1000);
+    function showLives() {
+      livesEl.innerHTML = Array.from({ length: LIVES }, (_, i) =>
+        `<span class="${i < lives ? "" : "lost"}">≋</span>`).join("");
+      livesEl.setAttribute("aria-label", `${lives} whisker${lives === 1 ? "" : "s"} left`);
     }
 
-    // Where the nose is, for boops that come from the button
-    function noseCenter() {
-      return [nose.offsetLeft + nose.offsetWidth / 2, nose.offsetTop + nose.offsetHeight / 2];
+    function pop(text, x, y, bad) {
+      const el = document.createElement("span");
+      el.className = "pop" + (bad ? " bad" : "");
+      el.textContent = text;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      stage.appendChild(el);
+      setTimeout(() => el.remove(), 900);
     }
 
-    nose.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (e.detail === 0) return boop(...noseCenter());   // keyboard
-      const r = frame.getBoundingClientRect();
-      boop(e.clientX - r.left, e.clientY - r.top);
-    });
-    document.getElementById("boop").addEventListener("click", () => boop(...noseCenter()));
+    function clearTarget() {
+      clearTimeout(timer);
+      if (current) {
+        const old = current;
+        old.classList.add("gone");
+        setTimeout(() => old.remove(), 160);
+        current = null;
+      }
+    }
 
-    // Booping anywhere else on the photo gets a different response
-    frame.addEventListener("click", (e) => {
-      const r = frame.getBoundingClientRect();
-      const pop = document.createElement("span");
-      pop.className = "boop-pop";
-      pop.textContent = "that’s not the nose";
-      pop.style.left = (e.clientX - r.left) + "px";
-      pop.style.top = (e.clientY - r.top) + "px";
-      frame.appendChild(pop);
-      setTimeout(() => pop.remove(), 1000);
+    function spawn() {
+      if (!playing) return;
+      const decoy = score >= 3 && Math.random() < 0.2;
+      const t = document.createElement("button");
+      t.type = "button";
+      t.className = "target" + (decoy ? " dot" : "");
+      t.setAttribute("aria-label", decoy ? "The red dot. Don't boop it." : "The nose. Boop it!");
+      // Random spot, kept away from the edges
+      t.style.left = (12 + Math.random() * 76) + "%";
+      t.style.top = (16 + Math.random() * 68) + "%";
+      t.addEventListener("click", (e) => { e.stopPropagation(); decoy ? hitDot(t) : hitNose(t); });
+      stage.appendChild(t);
+      current = t;
+
+      if (decoy) {
+        timer = setTimeout(() => { clearTarget(); spawn(); }, 900);       // ignoring it is correct
+      } else {
+        timer = setTimeout(() => missNose(t), life);
+      }
+    }
+
+    function center(el) { return [el.offsetLeft, el.offsetTop]; }
+
+    function hitNose(t) {
+      if (!playing || t !== current) return;
+      score += 1;
+      scoreEl.textContent = score;
+      pop(HITS[Math.floor(Math.random() * HITS.length)], ...center(t));
+      life = Math.max(420, life * 0.94);                                    // faster every boop
+      clearTarget();
+      setTimeout(spawn, 220);
+    }
+
+    function hitDot(t) {
+      if (!playing || t !== current) return;
+      pop("you booped the red dot", ...center(t), true);
+      clearTarget();
+      loseWhisker();
+    }
+
+    function missNose(t) {
+      if (!playing || t !== current) return;
+      pop("too slow!", ...center(t), true);
+      clearTarget();
+      loseWhisker();
+    }
+
+    function loseWhisker() {
+      lives -= 1;
+      showLives();
+      frame.classList.remove("ouch"); void frame.offsetWidth; frame.classList.add("ouch");
+      if (lives <= 0) return gameOver();
+      setTimeout(spawn, 450);
+    }
+
+    // Booping the photo anywhere but the nose
+    stage.addEventListener("click", (e) => {
+      if (!playing) return;
+      const r = stage.getBoundingClientRect();
+      pop("that’s not the nose", e.clientX - r.left, e.clientY - r.top, true);
     });
+
+    function start() {
+      score = 0; lives = LIVES; life = 1300; playing = true;
+      scoreEl.textContent = 0; showLives();
+      panel.hidden = true;
+      frame.classList.add("playing");
+      setTimeout(spawn, 400);
+    }
+
+    function gameOver() {
+      playing = false;
+      clearTarget();
+      frame.classList.remove("playing");
+      const newBest = score > best;
+      if (newBest) {
+        best = score; bestEl.textContent = best;
+        try { localStorage.setItem("kilmer-best", String(best)); } catch (e) {}
+      }
+      const rank = RANKS.filter(([n]) => score >= n).pop()[1];
+      card.innerHTML = `
+        <h2>${score} boop${score === 1 ? "" : "s"}.</h2>
+        <p class="rank">${rank}</p>
+        <p class="best">${newBest && score > 0 ? "A new personal best." : `Your best: ${best}`}</p>
+        <button class="button" id="again" type="button">Boop again</button>`;
+      panel.hidden = false;
+      document.getElementById("again").addEventListener("click", start);
+      document.getElementById("again").focus();
+    }
+
+    document.getElementById("start").addEventListener("click", start);
   </script>
 </body>
 </html>
