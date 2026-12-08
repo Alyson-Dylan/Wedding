@@ -11,7 +11,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+  <!-- Poiret One for the names, headings and button; Sorts Mill Goudy for everything else. Same as the main page. -->
+  <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -24,6 +25,8 @@
       --brick: #8E3B2F;  /* form errors only */
       --rule:  rgba(29, 42, 51, 0.14);
       --edge:  rgba(29, 42, 51, 0.32);
+
+      --deco: "Poiret One", "Sorts Mill Goudy", Georgia, serif;
 
       --measure: 36rem;
       --gutter: clamp(1.25rem, 5vw, 4rem);
@@ -48,6 +51,12 @@
     :focus-visible { outline: 2px solid var(--lake); outline-offset: 3px; border-radius: 2px; }
 
     h1, h2 { font-weight: 400; margin: 0; }
+
+    /* The art deco font, same as the main page */
+    .top .names, .rsvp h1, .done h2 {
+      font-family: var(--deco);
+      font-synthesis: none;
+    }
     p { margin: 0 0 1em; }
     p:last-child { margin-bottom: 0; }
 
@@ -167,6 +176,8 @@
       border: 0;
       border-radius: 2px;
       font: inherit;
+      font-family: var(--deco);
+      font-synthesis: none;
       font-size: 1.05em;
       text-decoration: none;
       cursor: pointer;
