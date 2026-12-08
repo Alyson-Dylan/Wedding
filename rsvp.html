@@ -186,6 +186,9 @@
     .button:hover { background: var(--ink); color: var(--paper); }
     .button[disabled] { opacity: 0.6; cursor: progress; }
 
+    /* The note right above the Send RSVP button */
+    .send-note { color: var(--sage); font-style: italic; font-size: 0.88em; line-height: 1.5; margin: -0.6rem 0 0.9rem; }
+
     .send-error { margin-top: 1rem; color: var(--brick); }
     .send-error:empty { display: none; }
 
@@ -323,7 +326,8 @@
             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
           </div>
 
-          <button class="button" type="submit" id="send">Send RSVP</button>
+          <p class="send-note" id="send-note">Sending the RSVP can sometimes take a few seconds. Please wait until you see the RSVP confirmation screen. Thank you!</p>
+          <button class="button" type="submit" id="send" aria-describedby="send-note">Send RSVP</button>
           <p class="send-error" id="send-error" role="alert"></p>
         </form>
 
