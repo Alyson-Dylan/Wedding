@@ -20,10 +20,12 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13C3 9 5 7 7 9l2 4h1V6h2V3h1v3h2v7' fill='none' stroke='%232F5D73' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-  <!-- Sorts Mill Goudy: a revival of Frederic Goudy's Goudy Old Style. Goudy started out in Chicago in the same years The Cliff Dwellers was founded. -->
+  <!-- Sorts Mill Goudy (the text): a revival of Frederic Goudy's Goudy Old Style. Goudy started out in Chicago in the same years The Cliff Dwellers was founded.
+       Poiret One (headings, nav, schedule times and buttons): an art deco face, like the Board of Trade building in the drawing.
+       To try another Google font, change "Poiret+One" in this link and "Poiret One" in --deco below. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -34,6 +36,8 @@
       --sage:  #5E7268;  /* secondary text, far ridge */
       --ochre: #B8862F;  /* the one marked spot on the map */
       --rule:  rgba(29, 42, 51, 0.14);
+
+      --deco: "Poiret One", "Sorts Mill Goudy", Georgia, serif;
 
       --measure: 36rem;
       --gutter: clamp(1.25rem, 5vw, 4rem);
@@ -60,6 +64,12 @@
     :focus-visible { outline: 2px solid var(--lake); outline-offset: 3px; border-radius: 2px; }
 
     h1, h2, h3 { font-weight: 400; margin: 0; }
+
+    /* The art deco font. It has no italic, so placeholder text in it stays upright. */
+    .hero h1, .part h2, .part h3, .site-nav, .day .time, .date-line, .button {
+      font-family: var(--deco);
+      font-synthesis: none;
+    }
     p { margin: 0 0 1em; }
     p:last-child { margin-bottom: 0; }
 
@@ -444,7 +454,7 @@
     </main>
 
     <footer>
-      <p>Alyson &amp; Dylan. See you in Chicago! 
+      <p>Alyson &amp; Dylan. See you in Chicago!</p>
     </footer>
   </div>
 
